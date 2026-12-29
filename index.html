@@ -1,24 +1,127 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
-  <title>QLCH</title>
+  <meta charset="UTF-8">
+
+  <!-- Responsive viewport -->
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Hệ thống quản lý khách hàng QLKH">
+
+  <title>TA HOUSE - QLKH</title>
+
+  <style>
+    /* ==============================
+       1. RESET
+    ============================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    body {
+      position: fixed;
+      inset: 0;
+      font-family: Arial, sans-serif;
+      overscroll-behavior: none;
+    }
+
+    /* ==============================
+       2. APP CONTAINER
+    ============================== */
+    .app-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    /* ==============================
+       3. GOOGLE APPS SCRIPT IFRAME
+    ============================== */
+    .app-frame {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+
+      width: 100%;
+      height: 100%;
+
+      border: none;
+      outline: none;
+
+      background: #ffffff;
+    }
+
+    /* ==============================
+       4. TABLET
+    ============================== */
+    @media screen and (max-width: 1024px) {
+      .app-container {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+      }
+    }
+
+    /* ==============================
+       5. MOBILE
+    ============================== */
+    @media screen and (max-width: 768px) {
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .app-container {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+      }
+
+      .app-frame {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <iframe 
-    src="https://script.google.com/macros/s/AKfycbxUofNyGItY77Ett8a5PXI5d2zjQNZz0nbEK1eDv2WRRx64qt5jfQju6a5ZCZqA9pOS/exec"
-    width="100%"
-    height="100%"
-    allowfullscreen="true"
-    style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: none;">
-  </iframe>
-  <script>
-    window.onload = function() {
-      document.querySelector('iframe')
-        .requestFullscreen()
-        .catch((err) => {
-          console.error('Error attempting to enable full-screen mode:', err.message);
-        });
-    };
-  </script>
+
+  <main class="app-container">
+
+    <iframe
+      class="app-frame"
+      src="https://script.google.com/macros/s/AKfycbxUofNyGItY77Ett8a5PXI5d2zjQNZz0nbEK1eDv2WRRx64qt5jfQju6a5ZCZqA9pOS/exec"
+      title="TA HOUSE - Hệ thống quản lý khách hàng"
+      allow="fullscreen"
+      allowfullscreen>
+    </iframe>
+
+  </main>
+
 </body>
 </html>
